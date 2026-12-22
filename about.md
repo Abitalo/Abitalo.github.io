@@ -13,3 +13,12 @@ AI enthusiast.
 💃🏻💃🏻💃🏻 Never gonna let you down 🍺🍺🍺
 
 Find me on [GitHub](https://github.com/abitalo) and [LinkedIn](https://www.linkedin.com/in/chaoweifeng/).
+
+## Notes
+{: #notes}
+
+Notes on machine learning papers, in Chinese.
+
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | relative_url }}), {{ post.date | date: "%B %Y" }}
+{%- endfor %}

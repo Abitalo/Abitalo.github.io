@@ -1,4 +1,3 @@
-/* Blue is AI, from the police box in assets/images/avatar.png. Lamp yellow is us. */
 @font-face {
   font-family: 'Schibsted Grotesk';
   src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
@@ -9,11 +8,9 @@
 :root {
   --blue: #120097;
   --line-blue: #3d2fe6;
-  --lamp: #ffd02e;
   --ink: #160f3d;
   --quiet: #5f5a7c;
   --rule: #d9d7e6;
-  --field: #efeef7;
   --pad: max(clamp(20px, 5vw, 72px), calc(50vw - 648px));
   color-scheme: light;
 }
@@ -49,42 +46,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .bottom p a { margin-left: 18px; }
 .bottom p a:first-child { margin-left: 0; }
 
-/* Home */
-.opening { padding-top: clamp(8px, 2vh, 28px); }
-.opening h1 { padding-inline: var(--pad); font-size: clamp(2.4rem, 12.6vw, 12.5rem); font-weight: 800; letter-spacing: -0.042em; line-height: .9; margin-left: -.04em; white-space: nowrap; }
-.lead { padding-inline: var(--pad); font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; margin: .7em 0 .9em; }
-.places { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--pad) 20px; }
-.places label { border: 2px solid var(--ink); border-radius: 4px; padding: 7px 14px; font-weight: 650; line-height: 1.3; cursor: pointer; }
-.places label:hover { color: var(--line-blue); border-color: var(--line-blue); }
-.places input:checked + label { background: var(--ink); border-color: var(--ink); color: #fff; }
-.stage { width: 100%; height: clamp(260px, 44vh, 520px); background: var(--field); overflow: hidden; }
-#ai { fill: var(--blue); }
-#us, #around, #others circle { fill: var(--lamp); stroke: var(--ink); stroke-width: 2; }
-#wall { stroke: var(--ink); stroke-width: 7; }
-#trail { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
-.stage text { font-weight: 700; text-anchor: middle; font-size: 17px; fill: var(--ink); }
-.stage #ai-label { fill: #fff; }
-.under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 20px clamp(24px, 6vw, 96px); padding: 24px var(--pad) 0; }
-.size label { display: block; font-weight: 650; margin-bottom: 8px; }
-.size input { width: 100%; height: 32px; margin: 0; accent-color: var(--blue); cursor: pointer; }
-.claim { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: .4em; }
-
-.positions, .notes { padding-top: clamp(64px, 10vw, 128px); }
-.positions h2, .notes h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); margin-bottom: .4em; }
-.intro { max-width: 38em; }
-.position { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px clamp(24px, 6vw, 96px); padding-block: clamp(32px, 5vw, 64px); }
-.position::before { content: ''; grid-column: 1 / -1; border-top: 2px solid var(--ink); margin-bottom: 8px; }
-.position h3 { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; }
-.head p { margin-top: .8em; max-width: 24em; }
-.body { max-width: 40em; }
-.body p:last-child { margin-bottom: 0; }
-.position blockquote { margin: 0 0 .5em; font-size: clamp(1.3rem, 2.3vw, 1.8rem); font-weight: 650; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
-.hard { background: var(--blue); color: #fff; font-weight: 700; font-size: 1.25rem; line-height: 1.35; padding: 16px 20px; margin-block: 1.2em; }
-.mine { border: 2px solid var(--ink); background: var(--lamp); padding: 16px 20px; margin-bottom: 1em; }
-.mine h4 { margin: 0 0 .4em; font-size: 1.125rem; }
-.notes ul { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--rule); }
-.notes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-
 /* Notes and plain pages */
 .prose { max-width: calc(44rem + 2 * var(--pad)); padding-top: clamp(28px, 5vw, 64px); }
 .prose h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 800; margin-bottom: .4em; }
@@ -98,9 +59,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 760px) {
   .top nav a { margin-left: 0; margin-right: 18px; }
   .top nav a:last-child { margin-right: 0; }
-  .places { gap: 6px; }
-  .places label { padding: 6px 10px; font-size: 1rem; }
-  .under, .position { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

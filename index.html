@@ -1,77 +1,36 @@
 ---
-layout: default
+layout: null
 ---
-<section class="opening" aria-labelledby="title">
-  <h1 id="title">Solution to AI</h1>
-  <p class="lead">AI keeps growing. Where do we stand?</p>
-
-  <div class="try" hidden>
-    <fieldset class="places">
-      <legend class="unseen">Where we stand</legend>
-      {%- for p in site.data.positions %}
-      <input class="unseen" type="radio" name="place" id="place-{{ p.id }}" value="{{ p.id }}"{% if forloop.first %} checked{% endif %}><label for="place-{{ p.id }}">{{ p.name }}</label>
-      {%- endfor %}
-    </fieldset>
-    <svg class="stage" id="stage" role="img" aria-label="A small yellow circle, us, and a blue circle, AI, that grows.">
-      <defs><clipPath id="line-clip"><rect id="clip" x="-9999" y="-9999" height="19998"/></clipPath></defs>
-      <line id="trail"/>
-      <circle id="around"/>
-      <g clip-path="url(#line-clip)"><circle id="ai"/></g>
-      <line id="wall"/>
-      <g id="others"></g>
-      <circle id="us"/>
-      <text id="ai-label">AI</text>
-      <text id="us-label">us</text>
-    </svg>
-    <div class="under">
-      <div class="size">
-        <label for="growth">How far AI has come</label>
-        <input type="range" id="growth" min="0" max="100" value="12" aria-valuetext="12 out of 100">
-      </div>
-      <div class="says" aria-live="polite">
-        {%- for p in site.data.positions %}
-        <div data-place="{{ p.id }}"{% unless forloop.first %} hidden{% endunless %}>
-          <p class="claim">{{ p.claim }}</p>
-          <p>{{ p.question }} <a href="#{{ p.id }}">Read the case</a></p>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="positions" class="positions">
-  <div class="wrap">
-    <h2>Six places to stand</h2>
-    <p class="intro">People were arguing about this long before today's AI. Each position here comes with a writer whose argument leads there, and the question it has to answer.</p>
-  </div>
-  {%- for p in site.data.positions %}
-  <article class="wrap position" id="{{ p.id }}">
-    <div class="head">
-      <h3>{{ p.name }}</h3>
-      <p>{{ p.claim }}</p>
-    </div>
-    <div class="body">
-      <blockquote>“{{ p.quote }}”</blockquote>
-      <p class="quiet">{{ p.who }}, <a href="{{ p.link }}">{{ p.work }}</a>, {{ p.year }}</p>
-      <p>{{ p.case }}</p>
-      <p class="hard">{{ p.question }}</p>
-      {%- if p.mine %}
-      <div class="mine"><h4>My answer</h4>{{ p.mine | markdownify }}</div>
-      {%- endif %}
-      <p><a href="https://github.com/Abitalo/Abitalo.github.io/issues/new?title={{ p.name | append: ': ' | append: p.question | url_encode }}">Reply to this on GitHub</a></p>
-    </div>
-  </article>
-  {%- endfor %}
-</section>
-
-<section class="wrap notes" id="notes">
-  <h2>Notes</h2>
-  <p>Notes on machine learning papers, in Chinese.</p>
-  <ul>
-    {%- for post in site.posts %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time class="quiet" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time></li>
-    {%- endfor %}
-  </ul>
-</section>
-<script src="{{ '/assets/js/stage.js' | relative_url }}" defer></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="theme-color" content="#0d0f14">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/house/morning.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="{{ '/assets/vendor/three.min.js' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/room.css' | relative_url }}">
+</head>
+<body>
+  <main>
+    <h1>{{ site.title | escape }}</h1>
+    <canvas id="room" role="img" aria-label="A small wooden house with lit windows, in an empty room that is open to the sea. Water is slowly coming in. As it rises, the house lifts and floats, and the light inside stays on."></canvas>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </main>
+  <noscript><style>main { background-image: url("{{ '/assets/house/morning.jpg' | relative_url }}"); }</style></noscript>
+  <script>
+    // If anything stops the scene from starting, show the still instead.
+    const showStill = () => document.documentElement.classList.add('failed');
+    addEventListener('error', showStill, true);
+    addEventListener('unhandledrejection', showStill);
+  </script>
+  <script type="module" src="{{ '/assets/js/house/main.js' | relative_url }}"></script>
+</body>
+</html>
