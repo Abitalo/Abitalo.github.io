@@ -1,24 +1,14 @@
-# Solution 2
+# Solution to AI
 
-The site at [www.solution2.ai](http://www.solution2.ai). Each page takes one problem and shows the obvious answer, then a better one.
+The site at [www.solution2.ai](http://www.solution2.ai). It asks where people should stand as AI grows, and sets out the answers others have given.
 
 GitHub Pages builds it with Jekyll from this branch. Nothing is loaded from other sites: the font, the maths renderer and the scripts are all in `assets/`.
 
-## Add a problem
+## Change a position, or answer one
 
-Create `_entries/<name>.html`. It is published at `/<name>/` and listed on the home page.
+The six positions are in `_data/positions.yml`. To add your own answer to one, give it a `mine:` field, in Markdown. It shows on the page in yellow, under "My answer". Positions without the field show nothing extra.
 
-```yaml
----
-title: The problem, as a question
-description: One sentence for search results.
-obvious: The obvious answer.
-better: The better one.
-problem: A short paragraph that sets the problem up.
----
-```
-
-Below that, write a `<section class="solution one">` and a `<section class="solution two">`. `_entries/resnet.html` shows the full pattern.
+A new position also needs a drawing: add a function with its `id` to `places` in `assets/js/stage.js`.
 
 ## Add a note
 

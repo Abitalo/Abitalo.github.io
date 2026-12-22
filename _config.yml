@@ -1,22 +1,14 @@
 # GitHub Pages builds this site with Jekyll straight from the branch.
 # Restart `jekyll serve` after changing this file.
-title: Solution 2
-description: Each page takes one problem and shows the obvious answer, then a better one.
+title: Solution to AI
+description: AI keeps growing. Where do we stand? Six answers, the writers behind them, and the question each one has to face.
 theme: null
 markdown: kramdown
 
 plugins:
   - jekyll-feed
 
-# One file per problem. See README.md for the fields each one needs.
-collections:
-  entries:
-    output: true
-    permalink: /:name/
-
 defaults:
-  - scope: { type: entries }
-    values: { layout: entry }
   - scope: { type: posts }
     values: { lang: zh }
 

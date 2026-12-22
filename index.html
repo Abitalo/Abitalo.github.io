@@ -1,75 +1,77 @@
 ---
 layout: default
 ---
-<h1 class="unseen">Solution 2</h1>
+<section class="opening" aria-labelledby="title">
+  <h1 id="title">Solution to AI</h1>
+  <p class="lead">AI keeps growing. Where do we stand?</p>
 
-<section class="fold" aria-label="The idea, in one small problem">
-  <fieldset class="pick">
-    <legend class="unseen">Which solution to show</legend>
-    <span class="word" aria-hidden="true">Solution</span>
-    <span class="digits">
-      <input class="unseen" type="radio" name="pick" id="pick-1" checked><label for="pick-1"><span class="unseen">Solution </span>1</label>
-      <input class="unseen" type="radio" name="pick" id="pick-2"><label for="pick-2"><span class="unseen">Solution </span>2</label>
-    </span>
-  </fieldset>
-
-  <div class="ask">
-    <h2>Add every whole number from 1 to 10.</h2>
-    <div class="answers" aria-live="polite">
-      <div class="answer first">
-        <p>Add them one at a time, keeping a running total. It takes nine additions. Going up to 100 takes ninety-nine.</p>
-        <label class="button" for="pick-2" aria-hidden="true">Show solution 2</label>
+  <div class="try" hidden>
+    <fieldset class="places">
+      <legend class="unseen">Where we stand</legend>
+      {%- for p in site.data.positions %}
+      <input class="unseen" type="radio" name="place" id="place-{{ p.id }}" value="{{ p.id }}"{% if forloop.first %} checked{% endif %}><label for="place-{{ p.id }}">{{ p.name }}</label>
+      {%- endfor %}
+    </fieldset>
+    <svg class="stage" id="stage" role="img" aria-label="A small yellow circle, us, and a blue circle, AI, that grows.">
+      <defs><clipPath id="line-clip"><rect id="clip" x="-9999" y="-9999" height="19998"/></clipPath></defs>
+      <line id="trail"/>
+      <circle id="around"/>
+      <g clip-path="url(#line-clip)"><circle id="ai"/></g>
+      <line id="wall"/>
+      <g id="others"></g>
+      <circle id="us"/>
+      <text id="ai-label">AI</text>
+      <text id="us-label">us</text>
+    </svg>
+    <div class="under">
+      <div class="size">
+        <label for="growth">How far AI has come</label>
+        <input type="range" id="growth" min="0" max="100" value="12" aria-valuetext="12 out of 100">
       </div>
-      <div class="answer second">
-        <p>Copy the staircase and turn the copy upside down. Now it is ten rows of eleven, 110 squares, and half of that is 55.</p>
-        <p>Going up to 100 is no harder: <span class="keep">100 × 101 ÷ 2</span>.</p>
+      <div class="says" aria-live="polite">
+        {%- for p in site.data.positions %}
+        <div data-place="{{ p.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          <p class="claim">{{ p.claim }}</p>
+          <p>{{ p.question }} <a href="#{{ p.id }}">Read the case</a></p>
+        </div>
+        {%- endfor %}
       </div>
     </div>
   </div>
-
-  <svg class="stairs" viewBox="0 0 13 10" role="img" aria-label="A staircase of 55 squares, in rows of 1 to 10. In solution 2 a second, upside-down staircase completes a rectangle of 10 rows of 11.">
-    {%- assign total = 0 %}
-    <g class="copy">
-      {%- for row in (1..10) %}{% for col in (1..row) %}
-      <rect x="{{ col | minus: 1 | plus: 0.05 }}" y="{{ row | minus: 1 | plus: 0.05 }}" width=".9" height=".9"/>
-      {%- endfor %}{% endfor %}
-    </g>
-    <g class="original">
-      {%- for row in (1..10) %}{% for col in (1..row) %}
-      <rect x="{{ col | minus: 1 | plus: 0.05 }}" y="{{ row | minus: 1 | plus: 0.05 }}" width=".9" height=".9"/>
-      {%- endfor %}{% endfor %}
-    </g>
-    <g class="totals">
-      {%- for row in (1..10) %}{% assign total = total | plus: row %}
-      <text x="{{ row | plus: 0.25 }}" y="{{ row | minus: 0.28 }}" style="--row:{{ row }}">{{ total }}</text>
-      {%- endfor %}
-    </g>
-    <g class="elevens">
-      {%- for row in (1..10) %}
-      <text x="11.25" y="{{ row | minus: 0.28 }}">11</text>
-      {%- endfor %}
-    </g>
-  </svg>
 </section>
 
-<section class="wrap list" id="problems">
-  <h2>Problems</h2>
-  <p>Each page takes one problem and shows the obvious answer, then a better one.</p>
-  {%- for entry in site.entries %}
-  <a class="entry-link" href="{{ entry.url | relative_url }}">
-    <h3>{{ entry.title | escape }}</h3>
-    <span class="half one"><b>1</b>{{ entry.obvious | escape }}</span>
-    <span class="half two"><b>2</b>{{ entry.better | escape }}</span>
-  </a>
+<section id="positions" class="positions">
+  <div class="wrap">
+    <h2>Six places to stand</h2>
+    <p class="intro">People were arguing about this long before today's AI. Each position here comes with a writer whose argument leads there, and the question it has to answer.</p>
+  </div>
+  {%- for p in site.data.positions %}
+  <article class="wrap position" id="{{ p.id }}">
+    <div class="head">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.claim }}</p>
+    </div>
+    <div class="body">
+      <blockquote>“{{ p.quote }}”</blockquote>
+      <p class="quiet">{{ p.who }}, <a href="{{ p.link }}">{{ p.work }}</a>, {{ p.year }}</p>
+      <p>{{ p.case }}</p>
+      <p class="hard">{{ p.question }}</p>
+      {%- if p.mine %}
+      <div class="mine"><h4>My answer</h4>{{ p.mine | markdownify }}</div>
+      {%- endif %}
+      <p><a href="https://github.com/Abitalo/Abitalo.github.io/issues/new?title={{ p.name | append: ': ' | append: p.question | url_encode }}">Reply to this on GitHub</a></p>
+    </div>
+  </article>
   {%- endfor %}
 </section>
 
-<section class="wrap list" id="notes">
+<section class="wrap notes" id="notes">
   <h2>Notes</h2>
-  <p>Paper notes, in Chinese.</p>
+  <p>Notes on machine learning papers, in Chinese.</p>
   <ul>
     {%- for post in site.posts %}
     <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time class="quiet" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time></li>
     {%- endfor %}
   </ul>
 </section>
+<script src="{{ '/assets/js/stage.js' | relative_url }}" defer></script>
