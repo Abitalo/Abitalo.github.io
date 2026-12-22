@@ -1,0 +1,125 @@
+---
+layout: default
+math: true
+---
+<section class="hero">
+  <div class="intro">
+    <h1>Can the TARDIS survive <span id="depth-title">12 layers</span>?</h1>
+    <p>Each layer scrambles the picture with random weights and hands it on. A shortcut carries the picture past the layer untouched. Turn the shortcuts off and watch what comes out.</p>
+
+    <form id="controls" autocomplete="off">
+      <div class="row">
+        <span class="label" id="shortcuts-label">All shortcuts</span>
+        <div class="choice" role="group" aria-labelledby="shortcuts-label">
+          <button type="button" id="all-on">On</button>
+          <button type="button" id="all-off">Off</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="label" for="layers">Layers</label>
+        <div class="stepper">
+          <button type="button" id="fewer" aria-label="Remove a layer">−</button>
+          <input type="range" id="layers" min="1" max="20" step="1" value="12">
+          <button type="button" id="more" aria-label="Add a layer">+</button>
+        </div>
+        <output id="layers-value" for="layers">12</output>
+      </div>
+      <div class="row">
+        <label class="label" for="size">Weight size</label>
+        <input type="range" id="size" min="0.1" max="1.2" step="0.05" value="0.3">
+        <output id="size-value" for="size">0.30</output>
+      </div>
+      <div class="row">
+        <span class="label" id="relu-label">ReLU</span>
+        <div class="choice" role="group" aria-labelledby="relu-label">
+          <button type="button" id="relu-before">Before the weights</button>
+          <button type="button" id="relu-after">After the add</button>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="button" id="shuffle">New random weights</button>
+        <button type="button" class="button" id="reset">Reset</button>
+      </div>
+    </form>
+    <noscript><p><strong>The network runs in your browser, so it needs JavaScript. The notes below work without it.</strong></p></noscript>
+  </div>
+
+  <div class="box">
+    <canvas id="result" width="48" height="84" role="img" aria-label="The picture after the last layer"></canvas>
+    <div>
+      <p id="verdict" role="status"></p>
+      <dl>
+        <div><dt>Signal strength</dt><dd id="strength"></dd></div>
+        <div><dt>Likeness to the TARDIS</dt><dd id="likeness"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="network">
+  <h2>Layer by layer</h2>
+  <p>The switch above each picture is that layer’s shortcut. Tap one to turn it on or off. Blue is positive, <span class="negative">red is negative</span>, white is nothing at all.</p>
+  <ol id="stack"></ol>
+</section>
+
+<section class="band measure">
+  <div>
+    <h2>How much gets through</h2>
+    <p class="key"><span class="signal">Signal, going forward</span> <span class="gradient">Gradient, coming back</span></p>
+    <div id="chart"></div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Layer</th><th>Shortcut</th><th>Signal</th><th>Gradient</th></tr></thead>
+        <tbody id="numbers"></tbody>
+      </table></div>
+    </details>
+  </div>
+  <div>
+    <h2>What you have built</h2>
+    <div class="scroll" id="equation"></div>
+    <p id="equation-text"></p>
+  </div>
+</section>
+
+<section class="band claims">
+  <h2>What the 2019 note says</h2>
+  <ul>
+    <li>
+      <blockquote lang="zh">任意深度表示为之前某一深度加上残差函数的和</blockquote>
+      <p>Any depth is an earlier depth plus a sum of residuals. With every shortcut on, the original picture is still in that sum at the end.</p>
+      <button type="button" class="button" data-try="residual">Turn every shortcut on</button>
+    </li>
+    <li>
+      <blockquote lang="zh">显然全部接近-1的可能性比全部接近0的可能性小</blockquote>
+      <p>With a shortcut, a layer’s gradient only dies if its residual part sits near −1. In a plain network, near 0 is enough, and small weights get you there quickly.</p>
+      <button type="button" class="button" data-try="plain">Turn every shortcut off</button>
+    </li>
+    <li>
+      <blockquote lang="zh">论文的核心是把这个改成identity mapping</blockquote>
+      <p>The paper’s change is to take the ReLU off the main path. After the add, it wipes out every negative value, so the sum is no longer exact. An untrained network this small shows little harm from that. The paper’s gains came from training much deeper ones.</p>
+      <button type="button" class="button" data-try="original">Put the ReLU after the add</button>
+    </li>
+    <li>
+      <blockquote lang="zh">模型退化问题的原因是优化问题，而不是表达能力的问题。</blockquote>
+      <p>Deep plain networks get worse because they are hard to optimise, not because they can’t express the answer. This page can’t show you that: nothing here is trained. It only shows what each design does to a signal passing through.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="band" id="notes">
+  <h2>Notes</h2>
+  <ul class="notes">
+    {% for post in site.posts %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="quiet">{{ post.date | date: "%-d %B %Y" }}, in Chinese</span></li>
+    {% endfor %}
+  </ul>
+  <details>
+    <summary>How the network works</summary>
+    <p>The picture is 48 by 84 pixels, copied into four channels. Each layer is one set of random 3×3 convolutions and one ReLU, with no batch normalisation and no training. A weight size of 1 is He initialisation. What you see is the average of the four channels, and the strength is the root mean square of all of them, compared with the input.</p>
+    <p>Likeness is the cosine similarity between a layer’s picture and the original. The gradient starts at the output, asking for more TARDIS, and is worked out by a real backward pass.</p>
+  </details>
+</section>
+
+<script defer src="{{ '/assets/js/network.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/play.js' | relative_url }}"></script>
