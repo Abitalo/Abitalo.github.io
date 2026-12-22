@@ -1,0 +1,75 @@
+---
+layout: default
+---
+<h1 class="unseen">Solution 2</h1>
+
+<section class="fold" aria-label="The idea, in one small problem">
+  <fieldset class="pick">
+    <legend class="unseen">Which solution to show</legend>
+    <span class="word" aria-hidden="true">Solution</span>
+    <span class="digits">
+      <input class="unseen" type="radio" name="pick" id="pick-1" checked><label for="pick-1"><span class="unseen">Solution </span>1</label>
+      <input class="unseen" type="radio" name="pick" id="pick-2"><label for="pick-2"><span class="unseen">Solution </span>2</label>
+    </span>
+  </fieldset>
+
+  <div class="ask">
+    <h2>Add every whole number from 1 to 10.</h2>
+    <div class="answers" aria-live="polite">
+      <div class="answer first">
+        <p>Add them one at a time, keeping a running total. It takes nine additions. Going up to 100 takes ninety-nine.</p>
+        <label class="button" for="pick-2" aria-hidden="true">Show solution 2</label>
+      </div>
+      <div class="answer second">
+        <p>Copy the staircase and turn the copy upside down. Now it is ten rows of eleven, 110 squares, and half of that is 55.</p>
+        <p>Going up to 100 is no harder: <span class="keep">100 × 101 ÷ 2</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="stairs" viewBox="0 0 13 10" role="img" aria-label="A staircase of 55 squares, in rows of 1 to 10. In solution 2 a second, upside-down staircase completes a rectangle of 10 rows of 11.">
+    {%- assign total = 0 %}
+    <g class="copy">
+      {%- for row in (1..10) %}{% for col in (1..row) %}
+      <rect x="{{ col | minus: 1 | plus: 0.05 }}" y="{{ row | minus: 1 | plus: 0.05 }}" width=".9" height=".9"/>
+      {%- endfor %}{% endfor %}
+    </g>
+    <g class="original">
+      {%- for row in (1..10) %}{% for col in (1..row) %}
+      <rect x="{{ col | minus: 1 | plus: 0.05 }}" y="{{ row | minus: 1 | plus: 0.05 }}" width=".9" height=".9"/>
+      {%- endfor %}{% endfor %}
+    </g>
+    <g class="totals">
+      {%- for row in (1..10) %}{% assign total = total | plus: row %}
+      <text x="{{ row | plus: 0.25 }}" y="{{ row | minus: 0.28 }}" style="--row:{{ row }}">{{ total }}</text>
+      {%- endfor %}
+    </g>
+    <g class="elevens">
+      {%- for row in (1..10) %}
+      <text x="11.25" y="{{ row | minus: 0.28 }}">11</text>
+      {%- endfor %}
+    </g>
+  </svg>
+</section>
+
+<section class="wrap list" id="problems">
+  <h2>Problems</h2>
+  <p>Each page takes one problem and shows the obvious answer, then a better one.</p>
+  {%- for entry in site.entries %}
+  <a class="entry-link" href="{{ entry.url | relative_url }}">
+    <h3>{{ entry.title | escape }}</h3>
+    <span class="half one"><b>1</b>{{ entry.obvious | escape }}</span>
+    <span class="half two"><b>2</b>{{ entry.better | escape }}</span>
+  </a>
+  {%- endfor %}
+</section>
+
+<section class="wrap list" id="notes">
+  <h2>Notes</h2>
+  <p>Paper notes, in Chinese.</p>
+  <ul>
+    {%- for post in site.posts %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time class="quiet" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time></li>
+    {%- endfor %}
+  </ul>
+</section>

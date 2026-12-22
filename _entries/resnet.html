@@ -1,0 +1,105 @@
+---
+title: How do you make a neural network deeper without making it worse?
+description: Stacking more layers made networks worse. ResNet let each layer add to its input instead. Train both in your browser.
+obvious: Stack more layers.
+better: Let each layer add to what it was given.
+problem: >-
+  More layers let a network learn more complicated things. By 2015 people could build very deep ones, but past a certain depth they got worse, even on the examples they were trained on.
+---
+<section class="solution one">
+  <div class="wrap">
+    <p class="digit" aria-hidden="true">1</p>
+    <div class="say">
+      <h2><span class="unseen">Solution 1: </span>Stack more layers</h2>
+      <p>Each layer takes what the last one made and replaces it with something new.</p>
+      <p>This should be safe. If the extra layers have nothing to add, they can copy their input and the network is no worse than before. In practice, training does not find that copy. A 34-layer network made <strong>28.54%</strong> errors on ImageNet where an 18-layer one made <strong>27.94%</strong>.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 360 120" role="img" aria-label="Three layers in a row. Each one passes on only its own output.">
+        <path class="wire" d="M0 80H360"/>
+        <g class="box"><rect x="40" y="58" width="60" height="44"/><rect x="150" y="58" width="60" height="44"/><rect x="260" y="58" width="60" height="44"/></g>
+        <g class="tag"><text x="70" y="86">F</text><text x="180" y="86">F</text><text x="290" y="86">F</text></g>
+      </svg>
+      <figcaption><code>x = F(x)</code></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="solution two">
+  <div class="wrap">
+    <p class="digit" aria-hidden="true">2</p>
+    <div class="say">
+      <h2><span class="unseen">Solution 2: </span>Let each layer add to what it was given</h2>
+      <p>Send the input around the layer as well as through it, and add the two together. That shortcut is the whole idea of ResNet.</p>
+      <p>Copying is now the easy case: the layer only has to output zero. Depth starts to pay off. With shortcuts, going from 18 to 34 layers cut the error from <strong>27.88%</strong> to <strong>25.03%</strong>.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 360 120" role="img" aria-label="The same three layers. A shortcut carries the input around each one and is added to its output.">
+        <path class="wire" d="M0 80H360"/>
+        <path class="shortcut" d="M22 80C22 14 118 14 118 71M132 80C132 14 228 14 228 71M242 80C242 14 338 14 338 71"/>
+        <g class="box"><rect x="40" y="58" width="60" height="44"/><rect x="150" y="58" width="60" height="44"/><rect x="260" y="58" width="60" height="44"/></g>
+        <g class="tag"><text x="70" y="86">F</text><text x="180" y="86">F</text><text x="290" y="86">F</text></g>
+        <g class="plus"><circle cx="118" cy="80" r="9"/><circle cx="228" cy="80" r="9"/><circle cx="338" cy="80" r="9"/><path d="M113 80h10M118 75v10M223 80h10M228 75v10M333 80h10M338 75v10"/></g>
+      </svg>
+      <figcaption><code>x = x + F(x)</code></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap lab" id="lab" aria-labelledby="lab-title">
+  <h2 id="lab-title">Train both and watch</h2>
+  <p>Two small networks learn to tell the blue spiral from the orange one. They start from the same weights and see the same 160 points. The only difference is the shortcut.</p>
+
+  <div class="controls">
+    <fieldset>
+      <legend>Hidden layers</legend>
+      <div class="depths">
+        <input class="unseen" type="radio" name="depth" id="d4" value="4"><label for="d4">4</label>
+        <input class="unseen" type="radio" name="depth" id="d12" value="12"><label for="d12">12</label>
+        <input class="unseen" type="radio" name="depth" id="d24" value="24"><label for="d24">24</label>
+        <input class="unseen" type="radio" name="depth" id="d40" value="40" checked><label for="d40">40</label>
+      </div>
+    </fieldset>
+    <button class="button" id="train" type="button">Train both</button>
+    <button class="button plain" id="reseed" type="button">New starting weights</button>
+  </div>
+  <noscript><p>This experiment needs JavaScript.</p></noscript>
+
+  <div class="race">
+    <div class="runner one">
+      <h3>1. Stacked</h3>
+      <canvas id="map-1" width="480" height="480" role="img" aria-label="Which colour the stacked network predicts at each position"></canvas>
+      <p><strong id="error-1">–</strong> of points wrong</p>
+    </div>
+    <div class="runner two">
+      <h3>2. With shortcuts</h3>
+      <canvas id="map-2" width="480" height="480" role="img" aria-label="Which colour the network with shortcuts predicts at each position"></canvas>
+      <p><strong id="error-2">–</strong> of points wrong</p>
+    </div>
+  </div>
+
+  <figure class="chart">
+    <figcaption>Training points wrong, by training step
+      <span class="key"><i class="one"></i>Stacked</span> <span class="key"><i class="two"></i>With shortcuts</span>
+    </figcaption>
+    <div id="chart" tabindex="0" role="img" aria-label="Line chart of training error. Use the left and right arrow keys to read values."></div>
+    <details><summary>Show as a table</summary><div id="table"></div></details>
+  </figure>
+  <p class="unseen" id="result" role="status"></p>
+
+  <h3>What to look for</h3>
+  <p>At 4 or 12 layers both networks learn the spirals. At 24 or 40, the stacked one usually still has many wrong after 400 steps, and these are the very points it is training on. It has more layers than the 12-layer network that solved the problem, so it is not short of capacity. It is just harder to train.</p>
+  <p class="quiet">This is a toy, not a copy of the paper's experiment: 12 units per layer, plain gradient descent with momentum, 400 steps. Both networks use batch normalisation, as the paper's did, so the signal does not simply fade out on the way through.</p>
+</section>
+
+<section class="wrap origin">
+  <blockquote lang="zh">模型退化问题的原因是优化问题，而不是表达能力的问题。</blockquote>
+  <p>“Degradation is a problem of optimisation, not of what the model can express.” From <a href="{% post_url 2019-08-07-Identity Mapping in Deep Residual Networks_Notes %}">the 2019 note</a> this page is based on.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a>, He, Zhang, Ren and Sun, 2015. The error rates are top-1 on ImageNet validation, from table 2.</li>
+    <li><a href="https://arxiv.org/abs/1603.05027">Identity Mappings in Deep Residual Networks</a>, by the same authors, 2016. The networks above use its layer order.</li>
+  </ul>
+</section>
+<script src="{{ '/assets/js/net.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/lab.js' | relative_url }}" defer></script>

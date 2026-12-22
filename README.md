@@ -1,37 +1,32 @@
-## Welcome to GitHub Pages
+# Solution 2
 
-You can use the [editor on GitHub](https://github.com/Abitalo/Abitalo.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+The site at [www.solution2.ai](http://www.solution2.ai). Each page takes one problem and shows the obvious answer, then a better one.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+GitHub Pages builds it with Jekyll from this branch. Nothing is loaded from other sites: the font, the maths renderer and the scripts are all in `assets/`.
 
-### Markdown
+## Add a problem
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+Create `_entries/<name>.html`. It is published at `/<name>/` and listed on the home page.
 
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```yaml
+---
+title: The problem, as a question
+description: One sentence for search results.
+obvious: The obvious answer.
+better: The better one.
+problem: A short paragraph that sets the problem up.
+---
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+Below that, write a `<section class="solution one">` and a `<section class="solution two">`. `_entries/resnet.html` shows the full pattern.
 
-### Jekyll Themes
+## Add a note
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/Abitalo/Abitalo.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+Put Markdown in `_posts/YYYY-MM-DD-Title.md`. Write maths between `$$` marks, both inline and on its own lines.
 
-### Support or Contact
+## Preview
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+```sh
+gem install github-pages
+JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve
+```
