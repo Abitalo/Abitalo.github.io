@@ -2,6 +2,7 @@
 layout: post
 title: "Identity Mapping in Deep Residual Networks Notes"
 date: 2019-08-07
+permalink: /blog/identity-mapping-resnet-notes/
 tags: [Deep Learning, ResNet]
 ---
 ## Identity Mapping in Deep Residual Networks

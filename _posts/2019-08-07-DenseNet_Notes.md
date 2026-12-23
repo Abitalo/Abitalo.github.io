@@ -2,6 +2,7 @@
 layout: post
 title: "DenseNet Notes"
 date: 2019-08-07
+permalink: /blog/densenet-notes/
 tags: [Deep Learning, DenseNet]
 ---
 ## **Pre-activation**
