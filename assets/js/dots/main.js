@@ -1,7 +1,7 @@
 // The same dots. A machine keeps sorting them by colour; where someone stays, they are a painting.
 import { paintings } from './paintings.js';
 
-const root = document.documentElement, canvas = document.getElementById('dots'), label = document.getElementById('label'), picks = document.getElementById('picks');
+const root = document.documentElement, canvas = document.getElementById('dots'), picks = document.getElementById('picks');
 const query = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches || query.has('still');
 const base = new URL('../../paintings/', import.meta.url).href;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -46,7 +46,7 @@ const images = new Map();
 const load = (i) => { if (!images.has(i)) images.set(i, (async () => { const image = new Image(); image.src = base + paintings[i].file; await image.decode(); return image; })()); return images.get(i); };
 
 function frameFor(image, about) { // how the painting hangs: its own shape, cropped only as far as the screen asks
-  const pad = Math.max(12, Math.min(W, H) * .022), foot = 82, w = W - pad * 2, h = H - pad - foot, own = image.width / image.height, room = w / h, most = W < H ? 1.9 : about.crop ?? 1.22;
+  const pad = Math.max(12, Math.min(W, H) * .022), foot = 58, w = W - pad * 2, h = H - pad - foot, own = image.width / image.height, room = w / h, most = W < H ? 1.9 : about.crop ?? 1.22;
   const shape = room > own ? Math.min(room, own * most) : Math.max(room, own / most), fw = Math.min(w, h * shape), fh = fw / shape; return [pad + (w - fw) / 2, pad + (h - fh) / 2, fw, fh];
 }
 
@@ -75,16 +75,15 @@ function read(image, about, fresh) {
 
 // ---- attention
 let px = -1e4, py = -1e4, hold = 0, own = false, pressed = false, keyed = false, clock = 0, opening = 0, kept = 0, seen = false, quiet = 0, settled = false;
-const caption = (on) => { const p = paintings[current]; if (on && label.dataset.of !== String(current)) { label.dataset.of = current; label.replaceChildren(); const t = document.createElement('cite'); t.textContent = p.title; label.append(p.by ? `${p.by}, ` : '', t, `, ${p.year}`); } label.classList.toggle('on', on); };
 const mark = () => [...picks.children].forEach((b, i) => b.setAttribute('aria-pressed', i === current));
 
 async function change(i) {
-  if (i === current || next !== null) return; next = i; caption(false); const image = await load(i); if (next !== i) return;
+  if (i === current || next !== null) return; next = i; const image = await load(i); if (next !== i) return;
   picture = image; current = i; next = null; seen = false; hold = 0; mark(); canvas.setAttribute('aria-label', describe()); read(image, paintings[i], false); load((i + 1) % paintings.length);
   if (still) finish();
 }
 const describe = () => { const p = paintings[current]; return `Thousands of dots of colour. A machine keeps sorting them; where you stay, they return to a painting: ${p.by ? p.by + ', ' : ''}${p.title}, ${p.year}.`; };
-function finish() { for (let i = 0; i < N; i++) { place[i * 2] = homeX[i]; place[i * 2 + 1] = homeY[i]; inside[i] = 1; } color = goal.slice(); send.color(color); send.place(place); send.inside(inside); caption(true); draw(); }
+function finish() { for (let i = 0; i < N; i++) { place[i * 2] = homeX[i]; place[i * 2 + 1] = homeY[i]; inside[i] = 1; } color = goal.slice(); send.color(color); send.place(place); send.inside(inside); draw(); }
 
 function step(dt) {
   clock += dt; opening += dt; quiet += dt; const M = Math.min(field[2], field[3]), away = 1 - Math.exp(-dt * 7.5), cx = field[0] + field[2] / 2, cy = field[1] + field[3] / 2; let X = px, Y = py, R;
@@ -103,7 +102,7 @@ function step(dt) {
     }
     place[a] = x; place[a + 1] = y;
   }
-  kept = n / N; settled = !moving; if (kept > .97 && opening > 10) seen = true; caption(kept > .9 && next === null);
+  kept = n / N; settled = !moving; if (kept > .97 && opening > 10) seen = true;
   if (!toned) { let left = 0; const k = Math.min(1, dt * 2.6); for (let i = 0; i < N * 3; i++) { const d = goal[i] - color[i]; if (d) { left++; color[i] += Math.abs(d * k) < 1 ? Math.sign(d) : d * k; } } send.color(color); toned = !left; }
   // Once a painting has been seen whole and put in order again, the next one is waiting in the dots.
   if (seen && kept < .10 && opening > 10) change((current + 1) % paintings.length);
@@ -116,7 +115,7 @@ function layout() {
   const box = canvas.getBoundingClientRect(); if (!box.width || !box.height) return; const w = Math.round(box.width), h = Math.round(box.height), k = Math.min(2, devicePixelRatio || 1); if (w === W && h === H && k === K) return;
   W = w; H = h; K = k; canvas.width = W * K; canvas.height = H * K; const [, , fw, fh] = frameFor(picture, paintings[current]), gap = clamp(Math.sqrt(fw * fh) / 235, 3.1, 7) * thin; N = Math.min(70000, Math.round(fw * fh / gap / gap));
   place = new Float32Array(N * 2); inside = new Float32Array(N).fill(1); held = new Float32Array(N); const r = random(3); seeds = Float32Array.from({ length: N * 4 }, r); send.seed(seeds, gl.STATIC_DRAW); read(picture, paintings[current], true);
-  const start = opening < 9.5 || still; for (let i = 0; i < N; i++) { place[i * 2] = start ? homeX[i] : slotX[i]; place[i * 2 + 1] = start ? homeY[i] : slotY[i]; inside[i] = start ? 1 : 0; } send.place(place); send.inside(inside); if (still) { caption(true); draw(); }
+  const start = opening < 9.5 || still; for (let i = 0; i < N; i++) { place[i * 2] = start ? homeX[i] : slotX[i]; place[i * 2 + 1] = start ? homeY[i] : slotY[i]; inside[i] = start ? 1 : 0; } send.place(place); send.inside(inside); if (still) { draw(); }
 }
 
 const at = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
@@ -137,9 +136,15 @@ canvas.addEventListener('keydown', (e) => { const go = { ArrowLeft: [-1, 0], Arr
 canvas.addEventListener('blur', () => { if (keyed) { keyed = false; leave(); } });
 canvas.addEventListener('webglcontextlost', () => root.classList.replace('ready', 'failed'));
 
-paintings.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', p.color); b.setAttribute('aria-label', `${p.by ? p.by + ', ' : ''}${p.title}`); b.title = p.title; b.addEventListener('click', () => { opening = Math.max(opening, 9.5); change(i); }); picks.append(b); });
+paintings.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', p.color); b.setAttribute('aria-label', `${p.by ? p.by + ', ' : ''}${p.title}`); b.addEventListener('click', () => { opening = Math.max(opening, 9.5); change(i); }); picks.append(b); });
 
-const asked = query.has('painting') ? clamp(+query.get('painting') - 1 || 0, 0, paintings.length - 1) : new Date().getDate() % paintings.length;
+// Each visit opens with a random painting, but never the one the last visit opened with.
+function pick() {
+  let last = null; try { last = localStorage.getItem('dots-opened'); } catch {}
+  const rest = paintings.filter((p) => p.file !== last), p = rest[Math.floor(Math.random() * rest.length)];
+  try { localStorage.setItem('dots-opened', p.file); } catch {} return paintings.indexOf(p);
+}
+const asked = query.has('painting') ? clamp(+query.get('painting') - 1 || 0, 0, paintings.length - 1) : pick();
 current = asked; picture = await load(current); mark(); canvas.setAttribute('aria-label', describe()); layout(); new ResizeObserver(layout).observe(canvas); root.classList.add('ready');
 let last = performance.now(), slow = 0, count = 0;
 function loop(now) {
