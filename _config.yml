@@ -1,7 +1,7 @@
 # GitHub Pages builds this site with Jekyll straight from the branch.
 # Restart `jekyll serve` after changing this file.
 title: Solution to AI
-description: A small lit house in an empty room, and water that slowly comes in.
+description: Thousands of dots, and what they are when someone stays.
 url: https://www.solution2.ai
 theme: null
 markdown: kramdown

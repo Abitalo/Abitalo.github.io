@@ -1,25 +1,27 @@
 # Solution to AI
 
-The site at [www.solution2.ai](http://www.solution2.ai). The home page is a room with a small lit house in it, and water that comes in.
+The site at [www.solution2.ai](http://www.solution2.ai). The home page is one piece: thousands of dots that a machine keeps sorting by colour. Where a visitor stays, the dots go back to being a painting. Once a painting has been seen whole and is sorted again, the next one is waiting.
 
-GitHub Pages builds it with Jekyll from this branch. Nothing is loaded from other sites: the fonts, scripts, models and textures are all in `assets/`.
+Cloudflare Pages serves the site from an uploaded folder. Nothing is loaded from other sites.
 
-## The room
+## The dots
 
-The room follows the visitor's own clock. Water is low at night and high in the morning, and the opening faces east, so the sun rises in it and the moon does too. If a visitor stays, time quickens until it is morning, and then it stays morning. Touching the water makes ripples.
+- `assets/js/dots/paintings.js`: the list of paintings, their order, and how each is cropped. To add one, put a JPEG of about 1000 pixels in `assets/paintings/` and add a line.
+- `assets/js/dots/main.js`: moves and draws the dots.
+- `assets/paintings/still.jpg`: shown when a browser cannot run the dots.
+- `_tools/afternoon.py`: makes "An afternoon" with Blender. After `pip install bpy`, run `BIG=1 python afternoon.py 2`.
 
-- `assets/js/house/clock.js`: the sky, light and water level for each hour, and how time passes.
-- `assets/js/house/shaders.js`: the light, water, sky and ripples.
-- `assets/js/house/main.js`: loads the scene, moves the house and draws each frame.
-- `assets/house/`: the model, its textures, and a still shown when a browser cannot run the scene.
-- `_tools/`: the Blender scripts that made `assets/house/`. After `pip install bpy pillow`, run `house.py`, `window.py`, then `pack.py`, and copy the numbers `pack.py` prints into `SCALE` in `main.js`. `house.py` takes about ten minutes.
-- `assets/vendor/three.min.js`: the parts of three.js 0.188.0 used here, packed with esbuild from `_tools/three-entry.js`.
+Add `?painting=3` to the address to start with the third painting. The first one otherwise depends on the day of the month. Visitors who ask their device for less motion see a whole painting and can switch between them.
 
-To see any hour, add it to the address, such as `/?hour=6.2`. Add `&still` for a single frame. Visitors who ask their device for less motion get a still room at their own hour.
+The seven historical paintings are in the public domain. The files come from Wikimedia Commons.
 
 ## Add a note
 
 Put Markdown in `_posts/YYYY-MM-DD-Title.md`. Write maths between `$$` marks, both inline and on its own lines.
+
+## Publish
+
+Build, leave out `CNAME`, zip the contents of `_site`, and upload the zip as a new deployment of the Cloudflare Pages project `solution2-ai`.
 
 ## Preview
 

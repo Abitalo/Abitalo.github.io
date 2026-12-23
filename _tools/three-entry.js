@@ -1,2 +1,0 @@
-export { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DoubleSide, HalfFloatType, LinearFilter, Matrix4, Mesh, NoBlending, NoToneMapping, NormalBlending, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Quaternion, Euler, Scene, ShaderMaterial, SphereGeometry, TextureLoader, Vector2, Vector3, Vector4, WebGLRenderTarget, WebGLRenderer, LinearSRGBColorSpace, SRGBColorSpace, NoColorSpace, Color, Group } from './package/build/three.module.js';
-export { GLTFLoader } from './package/examples/jsm/loaders/GLTFLoader.js';

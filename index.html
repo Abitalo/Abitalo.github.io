@@ -8,29 +8,30 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ site.title | escape }}</title>
   <meta name="description" content="{{ site.description | escape }}">
-  <meta name="theme-color" content="#0d0f14">
+  <meta name="theme-color" content="#efe7d6">
   <meta property="og:title" content="{{ site.title | escape }}">
   <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:image" content="{{ '/assets/house/morning.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/paintings/still.jpg' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="modulepreload" href="{{ '/assets/vendor/three.min.js' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/room.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/dots.css' | relative_url }}">
 </head>
 <body>
   <main>
     <h1>{{ site.title | escape }}</h1>
-    <canvas id="room" role="img" aria-label="A small wooden house with lit windows, in an empty room that is open to the sea. Water is slowly coming in. As it rises, the house lifts and floats, and the light inside stays on."></canvas>
+    <canvas id="dots" role="img" tabindex="0" aria-label="Thousands of dots of colour. A machine keeps sorting them; where you stay, they return to a painting."></canvas>
+    <p id="label" aria-live="polite"></p>
+    <div id="picks" role="group" aria-label="Paintings"></div>
     <a href="{{ '/about/' | relative_url }}">About</a>
   </main>
-  <noscript><style>main { background-image: url("{{ '/assets/house/morning.jpg' | relative_url }}"); }</style></noscript>
+  <noscript><style>main { background: url("{{ '/assets/paintings/still.jpg' | relative_url }}") center / cover no-repeat; }</style></noscript>
   <script>
-    // If anything stops the scene from starting, show the still instead.
-    const showStill = () => document.documentElement.classList.add('failed');
+    // If anything stops the dots from starting, show a picture of them instead.
+    const showStill = () => { if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('failed'); };
     addEventListener('error', showStill, true);
     addEventListener('unhandledrejection', showStill);
   </script>
-  <script type="module" src="{{ '/assets/js/house/main.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/dots/main.js' | relative_url }}"></script>
 </body>
 </html>
