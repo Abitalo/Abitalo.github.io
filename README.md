@@ -13,7 +13,7 @@ Cloudflare Pages serves the site from an uploaded folder. Nothing is loaded from
 
 Add `?painting=3` to the address to start with the third painting. The first one otherwise depends on the day of the month. Visitors who ask their device for less motion see a whole painting and can switch between them.
 
-The seven historical paintings are in the public domain. The files come from Wikimedia Commons.
+The seven historical pictures come from Wikimedia Commons, which marks them all as public domain. For Hopper's *Nighthawks* (1942) that rests on United States law: he died in 1967, so some other countries may still protect it. To take it out, delete its line in `assets/js/dots/paintings.js` and its file in `assets/paintings/`.
 
 ## Add a note
 

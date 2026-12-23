@@ -20,7 +20,8 @@ void main() {
   // In the painting a dot is alive: it breathes a little. Sorted, it is exact.
   vec2 p = aPlace + aIn * uDot * .10 * vec2(sin(uTime * (.5 + aSeed.x) + aSeed.y * 6.28), cos(uTime * (.4 + aSeed.y) + aSeed.x * 6.28));
   gl_Position = vec4(p / uSize * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
-  float d = uDot * mix(.93, 1.24 + .50 * aSeed.z, aIn);
+  // Dark dots are wider: bare paper between them would glitter.
+  float dark = 1. - smoothstep(.12, .6, dot(aColor, vec3(.3, .59, .11))), d = uDot * mix(.93, 1.24 + .50 * aSeed.z + .34 * dark, aIn);
   vRadius = d * uScale * .5; gl_PointSize = d * uScale + 2.; vIn = aIn; vColor = aColor; float a = aSeed.w * 6.28; vTurn = vec2(cos(a), sin(a));
 }`));
 gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
@@ -44,14 +45,14 @@ let field = [0, 0, 0, 0], current = 0, picture, next = null;
 const images = new Map();
 const load = (i) => { if (!images.has(i)) images.set(i, (async () => { const image = new Image(); image.src = base + paintings[i].file; await image.decode(); return image; })()); return images.get(i); };
 
-function frameFor(image) { // how the painting hangs: its own shape, cropped only as far as the screen asks
-  const pad = Math.max(12, Math.min(W, H) * .022), foot = 82, w = W - pad * 2, h = H - pad - foot, own = image.width / image.height, room = w / h, most = W < H ? 1.9 : 1.22;
+function frameFor(image, about) { // how the painting hangs: its own shape, cropped only as far as the screen asks
+  const pad = Math.max(12, Math.min(W, H) * .022), foot = 82, w = W - pad * 2, h = H - pad - foot, own = image.width / image.height, room = w / h, most = W < H ? 1.9 : about.crop ?? 1.22;
   const shape = room > own ? Math.min(room, own * most) : Math.max(room, own / most), fw = Math.min(w, h * shape), fh = fw / shape; return [pad + (w - fw) / 2, pad + (h - fh) / 2, fw, fh];
 }
 
 // Reads a painting into the dots: where each belongs, its colour, and the slot a machine gives it.
 function read(image, about, fresh) {
-  field = frameFor(image); const [fx, fy, fw, fh] = field, cols = Math.round(Math.sqrt(N * fw / fh)), rows = Math.floor(N / cols), r = random(7), own = image.width / image.height, shape = fw / fh;
+  field = frameFor(image, about); const [fx, fy, fw, fh] = field, cols = Math.round(Math.sqrt(N * fw / fh)), rows = Math.floor(N / cols), r = random(7), own = image.width / image.height, shape = fw / fh;
   let sw = image.width, sh = image.height; if (shape > own) sh = sw / shape; else sw = sh * shape;
   const sx = clamp((about.focus?.[0] ?? .5) * image.width - sw / 2, 0, image.width - sw), sy = clamp((about.focus?.[1] ?? .5) * image.height - sh / 2, 0, image.height - sh);
   const c = document.createElement('canvas'); c.width = cols * 2; c.height = rows * 2; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(image, sx, sy, sw, sh, 0, 0, c.width, c.height); const px = x.getImageData(0, 0, c.width, c.height).data;
@@ -113,7 +114,7 @@ function draw() { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(
 let thin = 1;
 function layout() {
   const box = canvas.getBoundingClientRect(); if (!box.width || !box.height) return; const w = Math.round(box.width), h = Math.round(box.height), k = Math.min(2, devicePixelRatio || 1); if (w === W && h === H && k === K) return;
-  W = w; H = h; K = k; canvas.width = W * K; canvas.height = H * K; const [, , fw, fh] = frameFor(picture), gap = clamp(Math.sqrt(fw * fh) / 235, 3.1, 7) * thin; N = Math.min(70000, Math.round(fw * fh / gap / gap));
+  W = w; H = h; K = k; canvas.width = W * K; canvas.height = H * K; const [, , fw, fh] = frameFor(picture, paintings[current]), gap = clamp(Math.sqrt(fw * fh) / 235, 3.1, 7) * thin; N = Math.min(70000, Math.round(fw * fh / gap / gap));
   place = new Float32Array(N * 2); inside = new Float32Array(N).fill(1); held = new Float32Array(N); const r = random(3); seeds = Float32Array.from({ length: N * 4 }, r); send.seed(seeds, gl.STATIC_DRAW); read(picture, paintings[current], true);
   const start = opening < 9.5 || still; for (let i = 0; i < N; i++) { place[i * 2] = start ? homeX[i] : slotX[i]; place[i * 2 + 1] = start ? homeY[i] : slotY[i]; inside[i] = start ? 1 : 0; } send.place(place); send.inside(inside); if (still) { caption(true); draw(); }
 }
