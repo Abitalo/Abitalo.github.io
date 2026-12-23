@@ -1,5 +1,6 @@
 // The same dots. A machine keeps sorting them by colour; where someone stays, they are a painting.
-import { paintings } from './paintings.js';
+const version = new URL(import.meta.url).search; // from index.html, passed on to every file loaded here
+const { paintings } = await import(`./paintings.js${version}`);
 
 const root = document.documentElement, canvas = document.getElementById('dots'), picks = document.getElementById('picks');
 const query = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches || query.has('still');
@@ -43,7 +44,7 @@ const send = { place: feed('aPlace', 2), inside: feed('aIn', 1), color: feed('aC
 let W, H, K, N = 0, dot, place, speed, inside, held, seeds, homeX, homeY, slotX, slotY, color, goal, toned = true;
 let field = [0, 0, 0, 0], current = 0, picture, next = null;
 const images = new Map();
-const load = (i) => { if (!images.has(i)) images.set(i, (async () => { const image = new Image(); image.src = base + paintings[i].file; await image.decode(); return image; })()); return images.get(i); };
+const load = (i) => { if (!images.has(i)) images.set(i, (async () => { const image = new Image(); image.src = base + paintings[i].file + version; await image.decode(); return image; })()); return images.get(i); };
 
 function frameFor(image, about) { // how the painting hangs: its own shape, cropped only as far as the screen asks
   const pad = Math.max(12, Math.min(W, H) * .022), foot = 58, w = W - pad * 2, h = H - pad - foot, own = image.width / image.height, room = w / h, most = W < H ? 1.9 : about.crop ?? 1.22;

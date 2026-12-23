@@ -15,7 +15,7 @@ layout: null
   <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/dots.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/dots.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <main>
@@ -25,12 +25,11 @@ layout: null
     <a href="{{ '/about/' | relative_url }}">About</a>
   </main>
   <noscript><style>main { background: url("{{ '/assets/paintings/still.jpg' | relative_url }}") center / cover no-repeat; }</style></noscript>
-  <script>
-    // If anything stops the dots from starting, show a picture of them instead.
-    const showStill = () => { if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('failed'); };
-    addEventListener('error', showStill, true);
-    addEventListener('unhandledrejection', showStill);
+  <script type="module">
+    // Only the dots' own failure brings up the picture. Scripts that a host or a browser adds may fail freely.
+    // `v` changes with every build, so a browser never mixes files from two versions.
+    import("{{ '/assets/js/dots/main.js' | relative_url }}?v={{ site.time | date: '%s' }}").catch((error) => { console.error(error); document.documentElement.classList.add('failed'); });
   </script>
-  <script type="module" src="{{ '/assets/js/dots/main.js' | relative_url }}"></script>
+  <script nomodule>document.documentElement.className += ' failed';</script>
 </body>
 </html>
