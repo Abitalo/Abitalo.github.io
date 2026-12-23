@@ -1,0 +1,35 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="theme-color" content="#efe7d6">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/paintings/still.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/dots.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <main>
+    <h1>{{ site.title | escape }}</h1>
+    <canvas id="dots" role="img" tabindex="0" aria-label="Thousands of dots of colour. A machine keeps sorting them; where you stay, they return to a painting."></canvas>
+    <div id="picks" role="group" aria-label="Paintings"></div>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </main>
+  <noscript><style>main { background: url("{{ '/assets/paintings/still.jpg' | relative_url }}") center / cover no-repeat; }</style></noscript>
+  <script type="module">
+    // Only the dots' own failure brings up the picture. Scripts that a host or a browser adds may fail freely.
+    // `v` changes with every build, so a browser never mixes files from two versions.
+    import("{{ '/assets/js/dots/main.js' | relative_url }}?v={{ site.time | date: '%s' }}").catch((error) => { console.error(error); document.documentElement.classList.add('failed'); });
+  </script>
+  <script nomodule>document.documentElement.className += ' failed';</script>
+</body>
+</html>

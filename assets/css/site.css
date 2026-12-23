@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --blue: #120097;
+  --line-blue: #3d2fe6;
+  --ink: #160f3d;
+  --quiet: #5f5a7c;
+  --rule: #d9d7e6;
+  --pad: max(clamp(20px, 5vw, 72px), calc(50vw - 648px));
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.125rem/1.55 'Schibsted Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--line-blue); text-underline-offset: .18em; }
+svg, img { display: block; max-width: 100%; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wrap { padding-inline: var(--pad); }
+.quiet { color: var(--quiet); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; z-index: 2; background: #fff; padding: 8px 14px; }
+.skip:focus { left: 8px; top: 8px; }
+:focus-visible, input:focus-visible + label { outline: 3px solid var(--line-blue); outline-offset: 3px; }
+
+.top, .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 20px var(--pad); }
+.top a, .bottom a { color: inherit; text-decoration: none; padding-block: 6px; }
+.top a:hover, .bottom a:hover { text-decoration: underline; }
+.top nav a { margin-left: clamp(14px, 3vw, 28px); }
+.name { font-weight: 800; }
+.bottom { margin-top: 96px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 1rem; }
+.bottom p { margin: 0; }
+.bottom p a { margin-left: 18px; }
+.bottom p a:first-child { margin-left: 0; }
+
+/* Notes and plain pages */
+.prose { max-width: calc(44rem + 2 * var(--pad)); padding-top: clamp(28px, 5vw, 64px); }
+.prose h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 800; margin-bottom: .4em; }
+.prose h2 { font-size: 1.5rem; margin: 2em 0 .6em; }
+.prose h3 { font-size: 1.2rem; margin: 1.6em 0 .5em; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 1.2em 0; }
+.note-body { line-height: 1.8; overflow-wrap: break-word; }
+.note-body .katex-display { overflow: auto hidden; padding-block: 4px; }
+
+/* About */
+body.about { background: var(--blue); color: #fff; min-height: 100svh; display: flex; flex-direction: column; }
+.about main { flex: 1; display: grid; }
+.about .bottom { display: none; }
+.about .skip { color: var(--blue); }
+.about :focus-visible { outline-color: #ffc94d; }
+.me { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 80px); padding-inline: var(--pad); align-items: end; }
+.words { align-self: center; padding-block: 24px 56px; }
+.me h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+.who { margin: 0; }
+.vow { margin: clamp(28px, 6vh, 64px) 0; font-size: clamp(2.6rem, 7.4vw, 6.6rem); font-weight: 800; line-height: .98; letter-spacing: -.04em; }
+.vow span { display: block; white-space: nowrap; }
+.find { margin: 0; }
+.find a { color: inherit; display: inline-block; padding-block: 8px; margin-right: 24px; }
+.box { height: min(82svh, 60vw); width: auto; max-width: none; margin-bottom: 0; }
+.lit { fill: #ffc94d; }
+@media (prefers-reduced-motion: no-preference) {
+  .lit { animation: lamp 7s ease-in-out infinite; }
+  @keyframes lamp { 50% { fill: #ffe7a6; } }
+}
+
+@media (max-width: 760px) {
+  .me { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .words { padding-bottom: 24px; }
+  .vow { font-size: clamp(2.6rem, 13.4vw, 5rem); }
+  .box { height: auto; width: min(44vw, 34svh); justify-self: end; }
+  .top nav a { margin-left: 0; margin-right: 18px; }
+  .top nav a:last-child { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+}
